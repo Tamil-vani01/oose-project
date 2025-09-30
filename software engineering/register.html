@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #36D1DC, #5B86E5);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        form {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 50%;
+            margin: auto;
+            color: white;
+        }
+        label, input {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+        }
+        input[type="submit"], .back-btn {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        input[type="submit"]:hover, .back-btn:hover {
+            background: #e8654d;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+    </style>
+    <script>
+        function registerUser(event) {
+            event.preventDefault();
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let otp = prompt("Enter the OTP sent to your phone:");
+            if (otp === "123456") {
+                alert("Registration Successful! Redirecting to acknowledge page...");
+                window.location.href = "acknowledgement.html";
+            } else {
+                alert("Incorrect OTP. Registration Failed!");
+            }
+        }
+        function goBack() {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body>
+    <h1>Create Your Account</h1>
+    <form onsubmit="registerUser(event)">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm-password" required>
+        <input type="submit" value="Register">
+    </form>
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+</body>
+</html>

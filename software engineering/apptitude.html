@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .submit-btn:hover {
+            background: #45a049;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <script>
+        function submitTest(event) {
+            event.preventDefault();
+            let score = 0;
+            for (let i = 1; i <= 25; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)?.value === "correct") {
+                    score++;
+                }
+            }
+            alert("Your score: " + score + "/25");
+        }
+    </script>
+</head>
+<body>
+    <h1>Aptitude Test</h1>
+    <div class="test-container">
+        <form onsubmit="submitTest(event)">
+            <div class="question">
+                <p>1. What is 15 + 10?</p>
+                <input type="radio" name="q1" value="20">20<br>
+                <input type="radio" name="q1" value="25">25<br>
+                <input type="radio" name="q1" value="correct">30<br>
+            </div>
+            <div class="question">
+                <p>2. What is the square root of 64?</p>
+                <input type="radio" name="q2" value="6">6<br>
+                <input type="radio" name="q2" value="8">8<br>
+                <input type="radio" name="q2" value="correct">8<br>
+            </div>
+            <div class="question">
+                <p>3. If a train travels 60 km in 1 hour, how long will it take to travel 240 km?</p>
+                <input type="radio" name="q3" value="3">3 hours<br>
+                <input type="radio" name="q3" value="correct">4 hours<br>
+                <input type="radio" name="q3" value="5">5 hours<br>
+            </div>
+            <div class="question">
+                <p>4. A shopkeeper buys a pen for $5 and sells it for $8. What is the profit?</p>
+                <input type="radio" name="q4" value="2">$2<br>
+                <input type="radio" name="q4" value="correct">$3<br>
+                <input type="radio" name="q4" value="4">$4<br>
+            </div>
+            
+            <!-- Additional questions (5-25) -->
+            <script>
+                let container = document.querySelector(".test-container form");
+                let questions = [
+                    "What is 7 x 6?", "How many sides does a hexagon have?", "What is 20% of 200?", "What comes next in the sequence: 2, 4, 8, 16, ?",
+                    "What is 12 divided by 4?", "If a book costs $15 and you buy 2, how much is the total cost?", "A triangle has how many degrees in total?",
+                    "What is the cube root of 27?", "A car is moving at 80 km/hr. How far will it travel in 2 hours?", "What is 5! (5 factorial)?",
+                    "If an item is discounted from $100 to $80, what is the percentage discount?", "If a clock shows 9:45, what is the angle between the hour and minute hands?",
+                    "What is the probability of rolling a 6 on a fair six-sided die?", "If A = 10 and B = 5, what is A^2 - B^2?", "A square has an area of 49. What is its side length?",
+                    "What is 1/3 of 90?", "The sum of angles in a quadrilateral is?", "If a company makes a profit of $200 every day, what is the total profit in 15 days?",
+                    "Convert 2.5 hours to minutes.", "A bus takes 4 hours to travel 320 km. What is its speed?", "Solve: 5x - 10 = 20", "If a circle has a radius of 7, what is its diameter?",
+                    "Find the missing number: 10, 20, 30, ?, 50", "A box contains 8 red and 12 blue balls. What is the probability of picking a red ball?"
+                ];
+                
+                for (let i = 5; i <= 25; i++) {
+                    let questionHTML = `<div class="question">
+                        <p>${i}. ${questions[i - 5]}</p>
+                        <input type="radio" name="q${i}" value="wrong">Option 1<br>
+                        <input type="radio" name="q${i}" value="correct">Option 2<br>
+                        <input type="radio" name="q${i}" value="wrong">Option 3<br>
+                    </div>`;
+                    container.innerHTML += questionHTML;
+                }
+            </script>
+            <input type="submit" value="Submit Test" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>

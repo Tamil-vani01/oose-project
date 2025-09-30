@@ -1,0 +1,102 @@
+<!-- send_email.html (Send Email Page) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Email - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .email-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+        label, input, textarea, select {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+        }
+        input[type="submit"] {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: #e8654d;
+        }
+        .attachments {
+            margin-top: 10px;
+            color: white;
+            font-size: 18px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <script>
+        function sendEmail(event) {
+            event.preventDefault();
+            let recipient = document.getElementById('email').value;
+            let subject = document.getElementById('subject').value;
+            let message = document.getElementById('message').value;
+            let file = document.getElementById('attachment').files[0];
+            let fileName = file ? file.name : "No Attachment";
+            alert(`Email Sent Successfully!\nTo: ${recipient}\nSubject: ${subject}\nMessage: ${message}\nAttachment: ${fileName}`);
+        }
+    </script>
+</head>
+<body>
+    <h1>Send Email</h1>
+    <div class="email-container">
+        <form onsubmit="sendEmail(event)">
+            <label for="email">Recipient Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <label for="attachment" class="attachments">Attach File:</label>
+            <input type="file" id="attachment" name="attachment">
+            <input type="submit" value="Send Email">
+        </form>
+
+        <!-- Back Button -->
+    <div style="margin-top: 20px;">
+        <a class="button" href="index.html">🔙 Back</a>
+    </div>
+    </div>
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profiles</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #4ca1af, #2c3e50);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+        }
+        .search-container {
+            margin: 20px auto;
+            text-align: center;
+        }
+        .search-bar {
+            width: 50%;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            text-align: center;
+            outline: none;
+        }
+        .company-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .company-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .company-card img {
+            width: 80px;
+            height: 80px;
+        }
+        .company-card:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+        .button {
+            padding: 10px 15px;
+            background: #1abc9c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .button:hover {
+            background: #16a085;
+        }
+        .contact {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .company-card {
+            animation: fadeIn 1s;
+        }
+    </style>
+    <script>
+        function filterCompanies() {
+            let input = document.getElementById("search").value.toUpperCase();
+            let cards = document.getElementsByClassName("company-card");
+            for (let i = 0; i < cards.length; i++) {
+                let companyName = cards[i].getElementsByTagName("h2")[0].innerText.toUpperCase();
+                if (companyName.indexOf(input) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Company Profiles</h1>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <input type="text" id="search" class="search-bar" onkeyup="filterCompanies()" placeholder="Search for a company...">
+    </div>
+
+    <!-- Company Cards -->
+    <div class="company-container">
+        <div class="company-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google Icon">
+            <h2>Google</h2>
+            <a class="button" href="googlehistory.html">Past History</a>
+            <a class="button" href="googleupdate.html">Current Updates</a>
+            <a class="button" href="googlefuture.html">Future Needs</a>
+            <a class="button" href="googledetails.html">Company Details</a>
+        </div>
+
+        <div class="company-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Zoho-logo.png" alt="Zoho Icon">
+            <h2>Zoho</h2>
+            <a class="button" href="zohohistory.html">Past History</a>
+            <a class="button" href="zohoupdate.html">Current Updates</a>
+            <a class="button" href="zohofuture.html">Future Needs</a>
+            <a class="button" href="zohodetails.html">Company Details</a>
+        </div>
+
+        <div class="company-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Aptean_logo.png" alt="Aptean Icon">
+            <h2>Aptean</h2>
+            <a class="button" href="apteanhistory.html">Past History</a>
+            <a class="button" href="apteanupdate.html">Current Updates</a>
+            <a class="button" href="apteanfuture.html">Future Needs</a>
+            <a class="button" href="apteandetails.html">Company Details</a>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact">
+        <p><strong>Contact Us:</strong> support@recruitment2025.com | +1 800 555 0199</p>
+    </div>
+
+        <!-- Back Button -->
+        <div style="margin-top: 20px;">
+            <a class="button" href="index.html">🔙 Back</a>
+        </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+
+</body>
+</html>

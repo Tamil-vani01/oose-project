@@ -1,0 +1,72 @@
+<!-- schedule.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Schedule - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #8e44ad, #3498db);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        th, td {
+            border: 1px solid white;
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+        th {
+            background: #2c3e50;
+        }
+    </style>
+    <script>
+        function generateSchedule() {
+            let companies = ["Google", "Amazon", "Zoho", "Microsoft", "TCS"];
+            let times = ["10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM", "03:00 PM"];
+            let table = document.getElementById("scheduleTable");
+            for (let i = 1; i < 6; i++) {
+                for (let j = 1; j < 6; j++) {
+                    table.rows[i].cells[j].innerHTML = companies[Math.floor(Math.random() * companies.length)] + " - " + times[Math.floor(Math.random() * times.length)];
+                }
+            }
+        }
+    </script>
+</head>
+<body onload="generateSchedule()">
+    <h1>Interview Schedule</h1>
+    <table id="scheduleTable">
+        <tr>
+            <th>Slot</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+        </tr>
+        <tr><td>Slot 1</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Slot 2</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Slot 3</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Slot 4</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Slot 5</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+
+    <!-- Back Button -->
+    <div style="margin-top: 20px;">
+        <a class="button" href="index.html">🔙 Back</a>
+    </div>
+    
+</body>
+</html>

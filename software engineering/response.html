@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Sent - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #2c3e50, #2980b9), url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/New_Logo_Gmail.svg/512px-New_Logo_Gmail.svg.png');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+        .container {
+            margin-top: 5%;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            font-size: 36px;
+        }
+        p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        .btn {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        function loadEmailContent() {
+            let emailData = JSON.parse(localStorage.getItem("emailData"));
+
+            if (emailData) {
+                document.getElementById("email-content").innerHTML = `
+                    <strong>From:</strong> ${emailData.from} <br>
+                    <strong>To:</strong> ${emailData.to} <br>
+                    <strong>CC:</strong> ${emailData.cc} <br>
+                    <strong>BCC:</strong> ${emailData.bcc} <br>
+                    <strong>Subject:</strong> ${emailData.subject} <br>
+                    <strong>Message:</strong> ${emailData.message} <br>
+                    <strong>Signature:</strong> ${emailData.signature} <br>
+                    <strong>Date:</strong> ${emailData.date} <br>
+                    <strong>Place:</strong> ${emailData.place}
+                `;
+            }
+        }
+
+        function printEmail() {
+            let emailContent = document.getElementById("email-content").innerHTML;
+            let newWindow = window.open("", "_blank");
+            newWindow.document.write("<pre>" + emailContent + "</pre>");
+            newWindow.print();
+            newWindow.close();
+        }
+
+        function downloadEmail() {
+            let emailContent = document.getElementById("email-content").innerText;
+            let blob = new Blob([emailContent], { type: "text/plain" });
+            let link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "Email_Content.txt";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</head>
+<body onload="loadEmailContent()">
+    <div class="container">
+        <h1>✅ Email Sent Successfully!</h1>
+        <p>Your email has been delivered to the recipient.</p>
+        <div id="email-content" style="text-align: left; padding: 20px;"></div>
+        <button class="btn" onclick="printEmail()">🖨 Print</button>
+        <button class="btn" onclick="downloadEmail()">⬇ Download</button>
+    </div>
+</body>
+</html>

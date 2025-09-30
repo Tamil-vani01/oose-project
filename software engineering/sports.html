@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Knowledge Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #34e89e, #0f3443);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+        }
+        .submit-btn {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .submit-btn:hover {
+            background: #e8654d;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Sports Knowledge Test</h1>
+    <div class="test-container">
+        <form>
+            <script>
+                let container = document.querySelector(".test-container form");
+                let questions = [
+                    "Who has won the most FIFA World Cups?",
+                    "How many players are there in a standard basketball team?",
+                    "What is the national sport of Canada?",
+                    "Who holds the record for the most Grand Slam titles in tennis?",
+                    "What is the maximum score in a single frame of bowling?",
+                    "Which country hosted the first modern Olympic Games?",
+                    "Who is known as the 'King of Football'?",
+                    "What is the length of a marathon?",
+                    "How many innings are there in a standard baseball game?",
+                    "Which country has won the most Cricket World Cups?",
+                    "Who is the fastest sprinter in history?",
+                    "Which sport is played at Wimbledon?",
+                    "What is the highest possible break in snooker?",
+                    "Which athlete has won the most Olympic gold medals?",
+                    "In which year was the first FIFA World Cup held?",
+                    "What is the diameter of a basketball hoop in inches?",
+                    "Which team won the first-ever IPL (Indian Premier League)?",
+                    "How many points is a touchdown worth in American football?",
+                    "What is the name of the trophy awarded to the winner of the NHL?",
+                    "Which country has the most Formula 1 championships?",
+                    "What is the official ball size in golf?",
+                    "Which sport uses terms like 'love', 'deuce', and 'ace'?",
+                    "Who was the first Indian to win an individual Olympic gold medal?",
+                    "What is the standard pool table size used in professional tournaments?",
+                    "Which country is famous for the sport of sumo wrestling?"
+                ];
+                
+                for (let i = 1; i <= 25; i++) {
+                    let questionHTML = `<div class="question">
+                        <p>${i}. ${questions[i - 1]}</p>
+                        <textarea name="q${i}"></textarea>
+                    </div>`;
+                    container.innerHTML += questionHTML;
+                }
+            </script>
+            <input type="submit" value="Submit Test" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>

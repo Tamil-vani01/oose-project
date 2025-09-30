@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Offers - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #34495e, #2ecc71);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .job-button, .nqt-button {
+            background: #1abc9c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .job-button:hover, .nqt-button:hover {
+            background: #16a085;
+            transform: scale(1.1);
+        }
+        .notification {
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            display: none;
+            border-radius: 10px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .exam-box {
+            display: none;
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 22px;
+            background: rgba(255, 255, 255, 0.3);
+            color: black;
+            border-radius: 10px;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Job Offers</h1>
+    <div class="button-container">
+        <button class="job-button" onclick="showNotification('Google', 'Software Developer')">Google</button>
+        <button class="job-button" onclick="showNotification('Amazon', 'Cloud Engineer')">Amazon</button>
+        <button class="job-button" onclick="showNotification('Zoho', 'Full Stack Developer')">Zoho</button>
+        <button class="job-button" onclick="showNotification('Aptean', 'Java Developer')">Aptean</button>
+        <button class="job-button" onclick="showNotification('Microsoft', 'AI Engineer')">Microsoft</button>
+        <button class="job-button" onclick="showNotification('Tata', 'Data Scientist')">Tata</button>
+        <button class="job-button" onclick="showNotification('Global Enterprises', 'Cybersecurity Analyst')">Global Enterprises</button>
+        <button class="job-button" onclick="showNotification('Apex', 'Blockchain Developer')">Apex</button>
+        <button class="job-button" onclick="showNotification('Quantum Growth', 'Machine Learning Engineer')">Quantum Growth</button>
+        <button class="job-button" onclick="showNotification('Tesla', 'Embedded Systems Engineer')">Tesla</button>
+    </div>
+    <div id="notification" class="notification"></div>
+    
+    <button class="nqt-button" onclick="redirectToNQT()">Proceed to NQT Test</button>
+    
+    <div id="exam-box" class="exam-box"></div>
+    
+    <script>
+        function showNotification(company, position) {
+            var notification = document.getElementById('notification');
+            notification.innerHTML = company + " is offering a job for " + position + "!";
+            notification.style.display = "block";
+        }
+        
+        function redirectToNQT() {
+            showRandomExam();
+            setTimeout(function() {
+                window.location.href = "nqt_test.html";
+            }, 3000);
+        }
+        
+        function showRandomExam() {
+            var exams = [
+                "GATE Exam", "Sports Exam", "Coding Exam", "English Knowledge Exam",
+                "Political Exam", "National Level Exam", "Aptitude Exam", "Editing Exam"
+            ];
+            var randomExam = exams[Math.floor(Math.random() * exams.length)];
+            var examBox = document.getElementById('exam-box');
+            examBox.innerHTML = "You have been  assigned to this exam by HR decision: " + randomExam;
+            examBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>

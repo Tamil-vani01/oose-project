@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Information Page</title>
+</head>
+<body style="font-family: Arial, sans-serif; background: linear-gradient(to right, #6a11cb, #2575fc); padding: 20px; color: white;">
+    <div style="max-width: 800px; margin: auto; background: white; padding: 20px; box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2); border-radius: 10px;">
+        <h2 style="text-align: center; color: #333; font-family: 'Trebuchet MS', sans-serif;">User Information Form</h2>
+        <form action="details.html" method="post" style="display: flex; flex-direction: column; gap: 15px; font-family: 'Verdana', sans-serif;">
+            
+            <!-- Name -->
+            <label for="name" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">👤</span> Full Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+            
+            <!-- Email -->
+            <label for="email" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">📧</span> Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+            
+            <!-- Password -->
+            <label for="password" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">🔒</span> Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+            
+            <!-- Experience -->
+            <label for="experience" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">💼</span> Work Experience:</label>
+            <textarea id="experience" name="experience" placeholder="Describe your experience" rows="4" style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;"></textarea>
+            
+            <!-- Interview Info -->
+            <label for="interview" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">📝</span> Interview-related Info:</label>
+            <textarea id="interview" name="interview" placeholder="Provide any interview-related details" rows="4" style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;"></textarea>
+            
+            <!-- Resume Upload -->
+            <label for="resume" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">📂</span> Upload Resume:</label>
+            <input type="file" id="resume" name="resume" style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+            
+            <!-- Gender Selection -->
+            <label style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">⚤</span> Gender:</label>
+            <select style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+            
+            <!-- Date of Birth -->
+            <label for="dob" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">📅</span> Date of Birth:</label>
+            <input type="date" id="dob" name="dob" style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+            
+            <!-- LinkedIn Profile -->
+            <label for="linkedin" style="font-weight: bold; display: flex; align-items: center;"><span style="margin-right: 10px;">🔗</span> LinkedIn Profile:</label>
+            <input type="url" id="linkedin" name="linkedin" placeholder="Enter your LinkedIn URL" style="padding: 12px; border: 1px solid #ccc; width: 100%; border-radius: 5px; font-size: 16px;">
+            
+            <!-- Submit Button -->
+            <button type="submit" style="background: linear-gradient(to right, #28a745, #218838); color: white; padding: 12px; border: none; cursor: pointer; font-size: 18px; font-weight: bold; border-radius: 5px; transition: 0.3s ease;">Submit</button>
+        </form>
+    </div>
+    <!-- Navigation Buttons -->
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="index.html" style="background: #ff4757; padding: 10px 20px; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">🔙 Back to Home</a>
+    </div>
+</body>
+</html>

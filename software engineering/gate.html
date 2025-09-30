@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE Exam Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+        }
+        .submit-btn {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .submit-btn:hover {
+            background: #e8654d;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>GATE Exam Test</h1>
+    <div class="test-container">
+        <form onsubmit="calculateResult(event)">
+            <script>
+                let container = document.querySelector(".test-container form");
+                let questions = [
+                    "What is the time complexity of quicksort in the average case?",
+                    "Explain the working principle of a PID controller.",
+                    "What is the difference between an RISC and CISC architecture?",
+                    "Define normalization in database management systems.",
+                    "What is the significance of Laplace transforms in control systems?",
+                    "Describe the working of a synchronous generator.",
+                    "What are the key components of a finite state machine?",
+                    "Explain the significance of the Z-transform in signal processing.",
+                    "What are the differences between combinational and sequential circuits?",
+                    "What is the Nyquist criterion for stability?",
+                    "Describe the different types of operating system scheduling algorithms.",
+                    "What is the difference between TCP and UDP protocols?",
+                    "Explain the properties of a Binary Search Tree (BST).",
+                    "What is the importance of entropy in thermodynamics?",
+                    "Define the concept of cache memory and its levels.",
+                    "What is the purpose of the Fast Fourier Transform (FFT)?",
+                    "Explain the differences between microprocessors and microcontrollers.",
+                    "Describe the working of a buck converter in power electronics.",
+                    "What are eigenvalues and eigenvectors used for in engineering mathematics?",
+                    "Explain the concept of hashing and its applications in data structures.",
+                    "What is meant by modulation in communication systems?",
+                    "Define the term convolution in the context of signals and systems.",
+                    "What are the different types of semiconductor diodes and their applications?",
+                    "Explain the concept of deadlock in operating systems.",
+                    "What are the primary differences between machine learning and deep learning?"
+                ];
+                
+                for (let i = 1; i <= 25; i++) {
+                    let questionHTML = `<div class="question">
+                        <p>${i}. ${questions[i - 1]}</p>
+                        <textarea id="q${i}" name="q${i}"></textarea>
+                    </div>`;
+                    container.innerHTML += questionHTML;
+                }
+            </script>
+            <input type="submit" value="Submit Test" class="submit-btn">
+        </form>
+    </div>
+
+    <script>
+        function calculateResult(event) {
+            event.preventDefault();
+            let score = 0;
+            let totalQuestions = 25;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                let answer = document.getElementById(`q${i}`).value.trim();
+                if (answer.length > 10) { // Basic condition: Answer length > 10
+                    score += 4; // Assume each correct answer gives 4 marks
+                }
+            }
+            
+            let percentage = (score / (totalQuestions * 4)) * 100;
+            alert(`Your Score: ${score} / ${totalQuestions * 4}\nPercentage: ${percentage.toFixed(2)}%`);
+            
+            localStorage.setItem("testScore", score);
+            localStorage.setItem("testPercentage", percentage.toFixed(2));
+            
+            window.location.href = "result_verification.html";
+        }
+    </script>
+</body>
+</html>

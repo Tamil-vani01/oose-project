@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejected Candidates - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #8e0e00, #1f1c18);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .rejected-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            margin: auto;
+            color: white;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid white;
+            text-align: center;
+            font-size: 18px;
+        }
+        th {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .search-container {
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 50%;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            text-align: center;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <script>
+        function loadRejectedCandidates() {
+            const candidates = [
+                { sno: 1, date: "01", month: "March", year: "2025", name: "Alice Johnson", reason: "Low Marks (35/100)", phone: "9876543210", email: "alice.johnson@example.com" },
+                { sno: 2, date: "02", month: "March", year: "2025", name: "Bob Williams", reason: "Failed Viva", phone: "8765432109", email: "bob.williams@example.com" },
+                { sno: 3, date: "03", month: "March", year: "2025", name: "Charlie Brown", reason: "Not Enough Skills", phone: "7654321098", email: "charlie.brown@example.com" },
+                { sno: 4, date: "04", month: "March", year: "2025", name: "Diana Prince", reason: "Low Marks (42/100)", phone: "6543210987", email: "diana.prince@example.com" },
+                { sno: 5, date: "05", month: "March", year: "2025", name: "Edward Norton", reason: "Failed Viva", phone: "5432109876", email: "edward.norton@example.com" },
+                { sno: 6, date: "06", month: "March", year: "2025", name: "Sophia Lee", reason: "Not Enough Skills", phone: "4321098765", email: "sophia.lee@example.com" },
+                { sno: 7, date: "07", month: "March", year: "2025", name: "William Clark", reason: "Low Marks (48/100)", phone: "3210987654", email: "william.clark@example.com" },
+                { sno: 8, date: "08", month: "March", year: "2025", name: "Olivia Wilson", reason: "Failed Viva", phone: "2109876543", email: "olivia.wilson@example.com" },
+                { sno: 9, date: "09", month: "March", year: "2025", name: "Liam Thomas", reason: "Not Enough Skills", phone: "1098765432", email: "liam.thomas@example.com" },
+                { sno: 10, date: "10", month: "March", year: "2025", name: "Ava Davis", reason: "Low Marks (39/100)", phone: "1987654321", email: "ava.davis@example.com" }
+            ];
+            
+            let tableBody = document.getElementById("rejectedList");
+            tableBody.innerHTML = "";
+            
+            candidates.forEach(candidate => {
+                let row = `<tr>
+                    <td>${candidate.sno}</td>
+                    <td>${candidate.date} ${candidate.month} ${candidate.year}</td>
+                    <td>${candidate.name}</td>
+                    <td>${candidate.reason}</td>
+                    <td>${candidate.phone}</td>
+                    <td>${candidate.email}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        function searchRejectedCandidates() {
+            let searchValue = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#rejectedList tr");
+            rows.forEach(row => {
+                let name = row.cells[2].innerText.toLowerCase();
+                if (name.includes(searchValue)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        window.onload = loadRejectedCandidates;
+    </script>
+</head>
+<body>
+    <h1>Rejected Candidates</h1>
+    <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="searchRejectedCandidates()" placeholder="Search candidates by name...">
+    </div>
+    <div class="rejected-container">
+        <table>
+            <tr>
+                <th>S/No</th>
+                <th>Date</th>
+                <th>Candidate Name</th>
+                <th>Rejected Details</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+            </tr>
+            <tbody id="rejectedList">
+            </tbody>
+        </table>
+        <!-- Back Button -->
+    <div style="margin-top: 20px;">
+        <a class="button" href="index.html">🔙 Back</a>
+    </div>
+    </div>
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+</body>
+</html>

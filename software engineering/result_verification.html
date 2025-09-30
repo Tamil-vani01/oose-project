@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Verification - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #36D1DC, #5B86E5);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .verification-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 50%;
+            margin: auto;
+            color: white;
+        }
+        label, input {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 18px;
+        }
+        input[type="submit"], .option-btn {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        input[type="submit"]:hover, .option-btn:hover {
+            background: #e8654d;
+        }
+        .status {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Enhancing animations */
+        .loading {
+            display: none;
+            font-size: 18px;
+            color: yellow;
+        }
+        .success-message {
+            color: green;
+        }
+        .error-message {
+            color: red;
+        }
+    </style>
+    <script>
+        function verifyResult(event) {
+            event.preventDefault();
+            let applicantID = document.getElementById('applicantID').value;
+            let storedID = localStorage.getItem('applicationID');
+            let resultDisplay = document.getElementById('resultStatus');
+            let loadingIndicator = document.getElementById('loading');
+            
+            resultDisplay.innerHTML = "";
+            loadingIndicator.style.display = "block";
+
+            setTimeout(() => {
+                loadingIndicator.style.display = "none";
+                if (applicantID === storedID) {
+                    resultDisplay.innerHTML = "✅ Congratulations! You have passed the NQT Test.";
+                    resultDisplay.classList.add("success-message");
+                } else {
+                    resultDisplay.innerHTML = "❌ Sorry, your result is not available.";
+                    resultDisplay.classList.add("error-message");
+                }
+            }, 2000);
+        }
+        function handleOption(option) {
+            let resultDisplay = document.getElementById('resultStatus');
+            switch(option) {
+                case 'print':
+                    window.print();
+                    break;
+                case 'download':
+                    let link = document.createElement('a');
+                    let textBlob = new Blob([resultDisplay.innerText], { type: 'text/plain' });
+                    link.href = URL.createObjectURL(textBlob);
+                    link.download = 'Result.txt';
+                    link.click();
+                    break;
+                case 'email':
+                    alert('Email functionality is under development.');
+                    break;
+                case 'help':
+                    alert('For assistance, contact support@recruitment.com');
+                    break;
+            }
+        }
+
+        function fetchApplicationID() {
+            let storedID = localStorage.getItem('applicationID');
+            if (storedID) {
+                document.getElementById('applicantID').value = storedID;
+            }
+        }
+
+        window.onload = fetchApplicationID;
+    </script>
+</head>
+<body>
+    <h1>Verify Your NQT Test Result</h1>
+    <div class="verification-container">
+        <form onsubmit="verifyResult(event)">
+            <label for="applicantID">Enter Applicant ID:</label>
+            <input type="text" id="applicantID" name="applicantID" required>
+            <input type="submit" value="Check Result">
+        </form>
+        <p id="loading" class="loading">Checking result, please wait...</p>
+        <p id="resultStatus" class="status"></p>
+        <div>
+            <button class="option-btn" onclick="handleOption('print')">🖨️ Print</button>
+            <button class="option-btn" onclick="handleOption('download')">📥 Download</button>
+            <button class="option-btn" onclick="handleOption('email')">📧 Email</button>
+            <button class="option-btn" onclick="handleOption('help')">❓ Help</button>
+        </div>
+
+        <!-- Back Button -->
+    <div style="margin-top: 20px;">
+        <a class="button" href="index.html">🔙 Back</a>
+    </div>
+    </div>
+    
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+</body>
+</html>

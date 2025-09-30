@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Knowledge Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+        }
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .submit-btn:hover {
+            background: #45a049;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>English Knowledge Test</h1>
+    <div class="test-container">
+        <form>
+            <script>
+                let container = document.querySelector(".test-container form");
+                let questions = [
+                    "Define a noun and provide an example.",
+                    "What is the difference between 'their', 'there', and 'they're'?",
+                    "Write a sentence using the past perfect tense.",
+                    "What are synonyms and antonyms? Provide examples.",
+                    "Explain the difference between active and passive voice.",
+                    "Write a sentence in the future continuous tense.",
+                    "Identify the subject and predicate in the following sentence: 'The cat sat on the mat.'",
+                    "What is an adverb? Provide three examples.",
+                    "Define and give an example of a prepositional phrase.",
+                    "Correct the following sentence: 'She doesn\'t like apples.'",
+                    "Explain the difference between a metaphor and a simile.",
+                    "What is the function of a conjunction? Give examples.",
+                    "Write a short paragraph describing your favorite book.",
+                    "What is a compound sentence? Provide an example.",
+                    "Define a gerund and use it in a sentence.",
+                    "Explain the difference between direct and indirect speech.",
+                    "Identify the mistake in this sentence: 'Him and me went to the store.'",
+                    "Write a sentence using a subordinating conjunction.",
+                    "What is a pronoun? List five examples.",
+                    "Convert the following into reported speech: 'She said, \"I am happy.\"'",
+                    "Write a formal email requesting information about a course.",
+                    "What is the difference between transitive and intransitive verbs? Provide examples.",
+                    "Identify the adjective in the sentence: 'The bright sun shone in the sky.'",
+                    "Write a sentence using an idiom and explain its meaning.",
+                    "What is the role of an interjection in a sentence? Provide examples."
+                ];
+                
+                for (let i = 1; i <= 25; i++) {
+                    let questionHTML = `<div class="question">
+                        <p>${i}. ${questions[i - 1]}</p>
+                        <textarea name="q${i}"></textarea>
+                    </div>`;
+                    container.innerHTML += questionHTML;
+                }
+            </script>
+            <input type="submit" value="Submit Test" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>

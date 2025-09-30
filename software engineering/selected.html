@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Candidates - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .selected-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            margin: auto;
+            color: white;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid white;
+            text-align: center;
+            font-size: 18px;
+        }
+        th {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .search-container {
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 50%;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            text-align: center;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <script>
+        function loadSelectedCandidates() {
+            const candidates = [
+                { sno: 1, date: "01", month: "March", year: "2025", name: "John Doe", job: "Software Engineer", category: "Coding", salary: "$70,000", phone: "9876543210", email: "john.doe@example.com" },
+                { sno: 2, date: "02", month: "March", year: "2025", name: "Jane Smith", job: "Data Analyst", category: "Editing", salary: "$65,000", phone: "8765432109", email: "jane.smith@example.com" },
+                { sno: 3, date: "03", month: "March", year: "2025", name: "Mark Taylor", job: "Project Manager", category: "Sports", salary: "$85,000", phone: "7654321098", email: "mark.taylor@example.com" },
+                { sno: 4, date: "04", month: "March", year: "2025", name: "Emma Watson", job: "Business Analyst", category: "Coding", salary: "$75,000", phone: "6543210987", email: "emma.watson@example.com" },
+                { sno: 5, date: "05", month: "March", year: "2025", name: "Robert Brown", job: "HR Manager", category: "Editing", salary: "$60,000", phone: "5432109876", email: "robert.brown@example.com" },
+                { sno: 6, date: "06", month: "March", year: "2025", name: "Sophia Lee", job: "UI/UX Designer", category: "Editing", salary: "$68,000", phone: "4321098765", email: "sophia.lee@example.com" },
+                { sno: 7, date: "07", month: "March", year: "2025", name: "William Clark", job: "AI Engineer", category: "Coding", salary: "$90,000", phone: "3210987654", email: "william.clark@example.com" },
+                { sno: 8, date: "08", month: "March", year: "2025", name: "Olivia Wilson", job: "Marketing Manager", category: "Editing", salary: "$72,000", phone: "2109876543", email: "olivia.wilson@example.com" },
+                { sno: 9, date: "09", month: "March", year: "2025", name: "Liam Thomas", job: "Cybersecurity Specialist", category: "Coding", salary: "$95,000", phone: "1098765432", email: "liam.thomas@example.com" },
+                { sno: 10, date: "10", month: "March", year: "2025", name: "Ava Davis", job: "Financial Analyst", category: "Sports", salary: "$78,000", phone: "1987654321", email: "ava.davis@example.com" }
+            ];
+            
+            let tableBody = document.getElementById("selectedList");
+            tableBody.innerHTML = "";
+            
+            candidates.forEach(candidate => {
+                let row = `<tr>
+                    <td>${candidate.sno}</td>
+                    <td>${candidate.date} ${candidate.month} ${candidate.year}</td>
+                    <td>${candidate.name}</td>
+                    <td>${candidate.job}</td>
+                    <td>${candidate.category}</td>
+                    <td>${candidate.salary}</td>
+                    <td>${candidate.phone}</td>
+                    <td>${candidate.email}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        function searchCandidates() {
+            let searchValue = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#selectedList tr");
+            rows.forEach(row => {
+                let name = row.cells[2].innerText.toLowerCase();
+                if (name.includes(searchValue)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        window.onload = loadSelectedCandidates;
+    </script>
+</head>
+<body>
+    <h1>Selected Candidates</h1>
+    <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="searchCandidates()" placeholder="Search candidates by name...">
+    </div>
+    <div class="selected-container">
+        <table>
+            <tr>
+                <th>S/No</th>
+                <th>Date</th>
+                <th>Candidate Name</th>
+                <th>Selected Job</th>
+                <th>Selected Category</th>
+                <th>Salary Amount</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+            </tr>
+            <tbody id="selectedList">
+            </tbody>
+        </table>
+        <!-- Back Button -->
+    <div style="margin-top: 20px;">
+        <a class="button" href="index.html">🔙 Back</a>
+    </div>
+
+    </div>
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+</body>
+</html>

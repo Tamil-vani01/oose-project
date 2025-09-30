@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NQT Test - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        .top-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        .back-btn {
+            background: #ff4747;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: #cc3b3b;
+        }
+        .app-id {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 200px;
+            text-align: center;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 10px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 70%;
+            margin: auto;
+            color: white;
+        }
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            justify-content: center;
+            padding: 20px;
+        }
+        .test-btn {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            width: 80%;
+        }
+        .test-btn:hover {
+            background: #e8654d;
+            transform: scale(1.05);
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body onload="fetchApplicationID()">
+
+    <div class="top-container">
+        <button class="back-btn" onclick="location.href='index.html'">⬅ Back</button>
+        <input type="text" id="appID" class="app-id" placeholder="Enter Application ID">
+    </div>
+
+    <h1>NQT Test Categories</h1>
+    <div class="test-container">
+        <div class="button-container">
+            <button class="test-btn" onclick="location.href='apptitude.html'">📊 Aptitude Test</button>
+            <button class="test-btn" onclick="location.href='coding.html'">💻 Coding Test</button>
+            <button class="test-btn" onclick="location.href='english.html'">📖 English Knowledge</button>
+            <button class="test-btn" onclick="location.href='political.html'">🏛️ Political Knowledge</button>
+            <button class="test-btn" onclick="location.href='sports.html'">⚽ Sports Quiz</button>
+            <button class="test-btn" onclick="location.href='editing.html'">🎨 Editing Test</button>
+            <button class="test-btn" onclick="location.href='nationalexam.html'">🌎 National Level Exam</button>
+            <button class="test-btn" onclick="location.href='gate.html'">📚 GATE Exam</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+
+    <script>
+        function fetchApplicationID() {
+            const appID = localStorage.getItem('applicationID');
+            if (appID) {
+                document.getElementById('appID').value = appID;
+            }
+        }
+    </script>
+
+</body>
+</html>

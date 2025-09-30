@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acknowledgement - Recruitment System</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+        }
+        h1 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .ack-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 50%;
+            margin: auto;
+            color: white;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+        .message {
+            font-size: 22px;
+            margin-top: 20px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            margin-top: 20px;
+            font-size: 18px;
+            color: white;
+            background: #ff7e5f;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            margin: 10px;
+        }
+        .button:hover {
+            background: #e8654d;
+            transform: scale(1.1);
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .feature-box {
+            width: 280px;
+            padding: 20px;
+            margin: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            transition: transform 0.3s;
+            font-size: 18px;
+        }
+        .feature-box:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <script>
+        function goToNQTTest() {
+            alert("Redirecting to NQT Test...");
+            window.location.href = "nqt_test.html";
+        }
+        function goToSelectedCandidates() {
+            alert("Redirecting to Selected Candidates Page...");
+            window.location.href = "selected.html";
+        }
+        function goBackToRegistration() {
+            alert("Going back to Registration Page...");
+            window.location.href = "register.html";
+        }
+        function leaveWebsite() {
+            alert("Thank you for applying! Try again next time.");
+            window.location.href = "index.html";
+        }
+        function goToJobOffers() {
+            alert("Proceeding to Job Offers...");
+            window.location.href = "joboffer.html";
+        }
+        function goBackToIndex() {
+            alert("Returning to Home Page...");
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body>
+    <h1>Acknowledgement</h1>
+    <div class="ack-container">
+        <p class="message">Thank you for your application! Your submission has been received successfully.</p>
+        <p class="message">You will receive an update on your application status via email.</p>
+        <button class="button" onclick="goToNQTTest()">📜 NQT Test</button>
+        <button class="button" onclick="goToSelectedCandidates()">📋 View Details</button>
+        <button class="button" onclick="goBackToRegistration()">🔙 Back</button>
+        <button class="button" onclick="leaveWebsite()">🚪 Leave</button>
+        <button class="button" onclick="goBackToIndex()">⬅ Back</button>
+        <button class="button" onclick="goToJobOffers()">🚀 Proceed</button>
+    </div>
+    <div class="features">
+        <div class="feature-box">📜 Application Status Tracking</div>
+        <div class="feature-box">📧 Email Notifications</div>
+        <div class="feature-box">🔍 Real-time Processing</div>
+        <div class="feature-box">🔔 Instant Alerts</div>
+    </div>
+    <div class="footer">
+        &copy; 2025 Recruitment System. All Rights Reserved.
+    </div>
+</body>
+</html>

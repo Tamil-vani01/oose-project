@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Political Awareness Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff4b1f, #ff9068);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+        }
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .submit-btn:hover {
+            background: #45a049;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Political Awareness Test</h1>
+    <div class="test-container">
+        <form>
+            <script>
+                let container = document.querySelector(".test-container form");
+                let questions = [
+                    "Who is the current Prime Minister of India?",
+                    "What is the full form of the UN?",
+                    "Which country has the largest democracy in the world?",
+                    "Who was the first President of the United States?",
+                    "What is the role of the Supreme Court in a democracy?",
+                    "Which article of the Indian Constitution deals with fundamental rights?",
+                    "Who is responsible for making laws in a country?",
+                    "What is the primary role of the United Nations?",
+                    "Which political party is currently in power in the UK?",
+                    "What is the importance of the separation of powers in governance?",
+                    "What does NATO stand for?",
+                    "Who has the power to declare war in the United States?",
+                    "What is the difference between a democracy and a dictatorship?",
+                    "Which country follows a one-party system?",
+                    "Who appoints the Chief Justice of a country’s Supreme Court?",
+                    "What is the significance of the Magna Carta?",
+                    "Which Indian state has a bicameral legislature?",
+                    "What is the role of the Election Commission?",
+                    "Which country follows a federal system of government?",
+                    "What is the function of a political party?",
+                    "Who was the first woman Prime Minister of the UK?",
+                    "What is the impeachment process for a President?",
+                    "Which country has the oldest written constitution?",
+                    "What is the term length for a US Senator?",
+                    "How does a bill become a law?"
+                ];
+                
+                for (let i = 1; i <= 25; i++) {
+                    let questionHTML = `<div class="question">
+                        <p>${i}. ${questions[i - 1]}</p>
+                        <textarea name="q${i}"></textarea>
+                    </div>`;
+                    container.innerHTML += questionHTML;
+                }
+            </script>
+            <input type="submit" value="Submit Test" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>

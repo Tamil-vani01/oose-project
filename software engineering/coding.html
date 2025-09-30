@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            text-align: center;
+            color: white;
+        }
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            animation: fadeIn 2s;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            margin: auto;
+            color: white;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+        }
+        .submit-btn {
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .submit-btn:hover {
+            background: #e8654d;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Coding Test</h1>
+    <div class="test-container">
+        <form>
+            <script>
+                let container = document.querySelector(".test-container form");
+                let questions = [
+                    "Write a Python function to check if a number is prime.",
+                    "Write a JavaScript function to reverse a string.",
+                    "Write a Java program to find the factorial of a number.",
+                    "Write a Python function to find the largest element in a list.",
+                    "Write a JavaScript program to count vowels in a given string.",
+                    "Write a Java program to check if a number is even or odd.",
+                    "Write a Python program to sort a list using the bubble sort algorithm.",
+                    "Write a JavaScript function to find the sum of an array.",
+                    "Write a Java program to check if a given string is a palindrome.",
+                    "Write a Python program to find the Fibonacci sequence up to n terms.",
+                    "Write a JavaScript function to find the factorial of a number.",
+                    "Write a Java program to convert Celsius to Fahrenheit.",
+                    "Write a Python function to merge two sorted lists.",
+                    "Write a JavaScript function to find the largest number in an array.",
+                    "Write a Java program to swap two numbers without using a third variable.",
+                    "Write a Python program to find the second largest number in a list.",
+                    "Write a JavaScript function to calculate the power of a number.",
+                    "Write a Java program to print the first 10 prime numbers.",
+                    "Write a Python function to remove duplicate elements from a list.",
+                    "Write a JavaScript function to check if a number is an Armstrong number.",
+                    "Write a Java program to check if a given year is a leap year.",
+                    "Write a Python program to count the occurrences of a character in a string.",
+                    "Write a JavaScript function to implement a simple calculator.",
+                    "Write a Java program to implement a binary search algorithm.",
+                    "Write a Python function to convert a decimal number to binary."
+                ];
+                
+                for (let i = 1; i <= 25; i++) {
+                    let questionHTML = `<div class="question">
+                        <p>${i}. ${questions[i - 1]}</p>
+                        <textarea name="q${i}"></textarea>
+                    </div>`;
+                    container.innerHTML += questionHTML;
+                }
+            </script>
+            <input type="submit" value="Submit Test" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>
